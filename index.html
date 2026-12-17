@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi vs OpenCode — 5 ventajas</title>
+  <meta name="description" content="Cinco ventajas de Pi, el agente de codificación minimalista y extensible, frente a OpenCode.">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --fg: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+      --accent: #2563eb;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 112px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      font-weight: 650;
+      margin: 0 0 20px;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 56ch;
+      margin: 0;
+    }
+
+    main { padding: 24px 0 80px; }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: ventaja;
+    }
+
+    li {
+      counter-increment: ventaja;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    li::before {
+      content: "0" counter(ventaja);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--accent);
+      padding-top: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h2 {
+      font-size: 1.32rem;
+      letter-spacing: -.02em;
+      margin: 0 0 8px;
+      font-weight: 620;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      background: #f5f5f4;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #44403c;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 56px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      header { padding: 72px 0 48px; }
+      li { grid-template-columns: 36px 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Pi vs OpenCode</p>
+      <h1>Menos herramienta,<br>más control.</h1>
+      <p class="lead">Cinco ventajas de Pi como agente de codificación: minimalista por diseño, extensible hasta donde tú quieras y adaptable a cualquier flujo de trabajo.</p>
+    </header>
+
+    <main>
+      <ol>
+        <li>
+          <div>
+            <h2>Extensible a tu medida</h2>
+            <p>Pi se adapta a tu flujo, no al revés. Personalízalo con extensiones, skills, plantillas de prompt y temas, y ajusta cada pieza a tu manera de trabajar.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Mínimo por diseño</h2>
+            <p>Viene con valores potentes, pero omite sub-agentes y modo plan por defecto. Si los necesitas, pide a Pi que los construya o instala un paquete que lo haga a tu gusto. Sin complejidad impuesta.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Múltiples formas de uso</h2>
+            <p>Trabaja en modo interactivo, automatiza tareas con <code>print</code> o <code>JSON mode</code>, contrólalo por RPC o crea tus propias aplicaciones con el SDK de TypeScript.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Paquetes que se comparten</h2>
+            <p>Agrupa extensiones, skills y configuración en paquetes Pi y distribúyelos por npm o git. Tu setup viaja contigo de un proyecto a otro y con el resto del equipo.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Instalación simple y portable</h2>
+            <p>Instaladores para macOS, Linux y Windows con dependencias fijadas, soporte para Nix y Node.js 22+. Actualizaciones con un solo comando y sin scripts de ciclo de vida.</p>
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <footer>
+      <span>Basado en las capacidades documentadas de Pi.</span>
+      <span><a href="https://pi.dev">pi.dev</a> · <a href="https://github.com/alternock/web_pi">Repositorio</a></span>
+    </footer>
+  </div>
+</body>
+</html>
