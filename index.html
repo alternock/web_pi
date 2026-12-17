@@ -6,6 +6,7 @@
   <title>Pi frente a otros agentes — 10 ventajas</title>
   <meta name="description" content="Diez ventajas de Pi, el agente de codificación minimalista y extensible, frente a otros agentes como Claude Code u OpenCode.">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
   <script>
     // Aplica el tema antes de pintar para evitar un destello de tema incorrecto.
     (function () {
@@ -145,6 +146,8 @@
       border-bottom: 1px solid var(--line);
     }
 
+    li[hidden] { display: none; }
+
     li::before {
       content: counter(ventaja, decimal-leading-zero);
       font-size: 13px;
@@ -175,6 +178,45 @@
       padding: 1px 5px;
       border-radius: 4px;
       color: var(--code-fg);
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pager button {
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+
+    .pager button:hover:not(:disabled) {
+      color: var(--fg);
+      border-color: var(--muted);
+    }
+
+    .pager button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pager button:disabled {
+      opacity: .45;
+      cursor: default;
     }
 
     footer {
@@ -274,6 +316,12 @@
           </div>
         </li>
       </ol>
+
+      <nav class="pager" aria-label="Paginación de ventajas">
+        <button id="prev-page" type="button" aria-label="Página anterior">← Anterior</button>
+        <span id="page-indicator" aria-live="polite">Página 1 de 2</span>
+        <button id="next-page" type="button" aria-label="Página siguiente">Siguiente →</button>
+      </nav>
     </main>
 
     <footer>
@@ -314,6 +362,40 @@
           if (!saved) apply(event.matches ? 'dark' : 'light', false);
         });
       }
+    })();
+
+    (function () {
+      var PAGE_SIZE = 5;
+      var items = Array.prototype.slice.call(document.querySelectorAll('main ol > li'));
+      var list = document.querySelector('main ol');
+      var prev = document.getElementById('prev-page');
+      var next = document.getElementById('next-page');
+      var indicator = document.getElementById('page-indicator');
+      var total = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+      var page = 1;
+
+      function render() {
+        var start = (page - 1) * PAGE_SIZE;
+        items.forEach(function (item, i) {
+          item.hidden = i < start || i >= start + PAGE_SIZE;
+        });
+        // Los elementos ocultos no generan caja, así que el contador CSS
+        // debe arrancar desde el número anterior al primer visible.
+        list.style.counterReset = 'ventaja ' + start;
+        indicator.textContent = 'Página ' + page + ' de ' + total;
+        prev.disabled = page === 1;
+        next.disabled = page === total;
+      }
+
+      prev.addEventListener('click', function () {
+        if (page > 1) { page -= 1; render(); }
+      });
+
+      next.addEventListener('click', function () {
+        if (page < total) { page += 1; render(); }
+      });
+
+      render();
     })();
   </script>
 </body>
