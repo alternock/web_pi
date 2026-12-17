@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pi vs OpenCode — 5 ventajas</title>
   <meta name="description" content="Cinco ventajas de Pi, el agente de codificación minimalista y extensible, frente a OpenCode.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Aplica el tema antes de pintar para evitar un destello de tema incorrecto.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('web_pi_theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
   <style>
     :root {
       --bg: #fafaf9;
@@ -12,7 +23,18 @@
       --muted: #78716c;
       --line: #e7e5e4;
       --accent: #2563eb;
-      --card: #ffffff;
+      --code-bg: #f5f5f4;
+      --code-fg: #44403c;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #171717;
+      --fg: #f5f5f4;
+      --muted: #a8a29e;
+      --line: #292524;
+      --accent: #60a5fa;
+      --code-bg: #292524;
+      --code-fg: #e7e5e4;
     }
 
     * { box-sizing: border-box; }
@@ -35,9 +57,51 @@
     }
 
     header {
+      position: relative;
       padding: 112px 0 72px;
       border-bottom: 1px solid var(--line);
     }
+
+    .theme-toggle {
+      position: absolute;
+      top: 104px;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+
+    .theme-toggle:hover {
+      color: var(--fg);
+      border-color: var(--muted);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    :root[data-theme="dark"] .icon-moon,
+    :root:not([data-theme="dark"]) .icon-sun { display: none; }
 
     .eyebrow {
       font-size: 12px;
@@ -107,10 +171,10 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .92em;
-      background: #f5f5f4;
+      background: var(--code-bg);
       padding: 1px 5px;
       border-radius: 4px;
-      color: #44403c;
+      color: var(--code-fg);
     }
 
     footer {
@@ -130,12 +194,18 @@
     @media (max-width: 520px) {
       header { padding: 72px 0 48px; }
       li { grid-template-columns: 36px 1fr; gap: 12px; }
+      .theme-toggle { position: static; margin-bottom: 24px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Oscuro</span>
+      </button>
       <p class="eyebrow">Pi vs OpenCode</p>
       <h1>Menos herramienta,<br>más control.</h1>
       <p class="lead">Cinco ventajas de Pi como agente de codificación: minimalista por diseño, extensible hasta donde tú quieras y adaptable a cualquier flujo de trabajo.</p>
@@ -181,5 +251,40 @@
       <span><a href="https://pi.dev">pi.dev</a> · <a href="https://github.com/alternock/web_pi">Repositorio</a></span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-label');
+      var media = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      var KEY = 'web_pi_theme';
+
+      function apply(theme, persist) {
+        var dark = theme === 'dark';
+        root.dataset.theme = theme;
+        button.setAttribute('aria-pressed', String(dark));
+        button.setAttribute('aria-label', dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        label.textContent = dark ? 'Claro' : 'Oscuro';
+        if (persist) {
+          try { localStorage.setItem(KEY, theme); } catch (e) {}
+        }
+      }
+
+      apply(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+
+      button.addEventListener('click', function () {
+        apply(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+      });
+
+      if (media && media.addEventListener) {
+        media.addEventListener('change', function (event) {
+          var saved = null;
+          try { saved = localStorage.getItem(KEY); } catch (e) {}
+          if (!saved) apply(event.matches ? 'dark' : 'light', false);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
