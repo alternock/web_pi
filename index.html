@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pi vs OpenCode — 5 ventajas</title>
-  <meta name="description" content="Cinco ventajas de Pi, el agente de codificación minimalista y extensible, frente a OpenCode.">
+  <title>Pi frente a otros agentes — 10 ventajas</title>
+  <meta name="description" content="Diez ventajas de Pi, el agente de codificación minimalista y extensible, frente a otros agentes como Claude Code u OpenCode.">
   <meta name="color-scheme" content="light dark">
   <script>
     // Aplica el tema antes de pintar para evitar un destello de tema incorrecto.
@@ -146,7 +146,7 @@
     }
 
     li::before {
-      content: "0" counter(ventaja);
+      content: counter(ventaja, decimal-leading-zero);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: .08em;
@@ -206,9 +206,9 @@
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <span id="theme-label">Oscuro</span>
       </button>
-      <p class="eyebrow">Pi vs OpenCode</p>
+      <p class="eyebrow">Pi frente a otros agentes</p>
       <h1>Menos herramienta,<br>más control.</h1>
-      <p class="lead">Cinco ventajas de Pi como agente de codificación: minimalista por diseño, extensible hasta donde tú quieras y adaptable a cualquier flujo de trabajo.</p>
+      <p class="lead">Diez ventajas de Pi como agente de codificación: minimalista por diseño, extensible hasta donde tú quieras y adaptable a cualquier flujo de trabajo.</p>
     </header>
 
     <main>
@@ -241,6 +241,36 @@
           <div>
             <h2>Instalación simple y portable</h2>
             <p>Instaladores para macOS, Linux y Windows con dependencias fijadas, soporte para Nix y Node.js 22+. Actualizaciones con un solo comando y sin scripts de ciclo de vida.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Proveedor y modelo a tu elección</h2>
+            <p>Conecta una suscripción o una API key con <code>/login</code>, añade proveedores personalizados y da de alta modelos nuevos. No estás atado a un único proveedor decidido por el agente.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Herramientas estándar vía MCP</h2>
+            <p>Conecta servidores MCP para ampliar las herramientas disponibles e integrar Pi con tus servicios y fuentes de datos, sin depender de una lista cerrada de integraciones.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Más allá del texto</h2>
+            <p>Usa codemode y modelos no-LLM, como clasificadores o modelos de imagen, como parte de tus flujos. Una misma plataforma para tareas que otros agentes dejan fuera del prompt.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Sesiones que se comparten</h2>
+            <p>Publica tus sesiones de código abierto en Hugging Face con <code>pi-share-hf</code>. Tus flujos reales se convierten en datos útiles para la comunidad, con un solo paso.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Código abierto y sin ataduras</h2>
+            <p>Pi es MIT: instálalo desde npm, ejecútalo desde el código fuente o créalo tú mismo. Tú controlas la versión, la configuración y el destino de tu trabajo.</p>
           </div>
         </li>
       </ol>
